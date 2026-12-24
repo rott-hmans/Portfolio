@@ -577,6 +577,11 @@ footer {
     transition: opacity 0.8s ease;
 }
 
+#intro-screen > a {
+    display: grid;
+    place-items: center;
+}
+
 /* Logo */
 .intro-logo {
     width: 180px;
