@@ -2,7 +2,7 @@ body {
     margin: 0;
     padding: 0;
     font-family: 'Geist Mono', monospace;
-    background-image: url('../img/lampy.png');
+    background-image: url('../img/lampy.webp');
     background-size: cover;
     background-attachment: fixed;
     background-repeat: no-repeat;
@@ -39,6 +39,12 @@ header {
     align-items: center;
     margin-left: -200px;
 
+}
+
+header > div {
+    display: flex;
+    justify-content: center;
+    width: 100%;
 }
 
 nav {
@@ -188,6 +194,13 @@ img.blur {
         background-size: cover;
     }
 
+    .col-md-4,
+    .col-md-7 {
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: 100%;
+    }
+
     body::before {
         content: "";
         position: absolute;
@@ -296,12 +309,16 @@ img.blur {
     }
 
     .rottimg {
+        height: 6.5rem;
+        width: auto !important;
+        max-width: 100%;
+        object-fit: contain;
+        margin: 0 auto;
+        display: block;
+    }
+
+    header > div {
         padding-top: 40px;
-        padding-left: 65px;
-        height: 6rem;
-        width: 100% !important;
-        margin: 0 auto !important;
-        display: block !important;
     }
 
     header {
@@ -365,12 +382,10 @@ img.blur {
 }
 
 .rottimg {
-    height: 8rem;
-    /* matches h1 visually */
+    height: 8.5rem;
     width: auto;
     display: block;
-    margin-left: 1000px;
-
+    margin: 0 auto;
 }
 
 .mark {
@@ -396,19 +411,43 @@ footer {
 
 
 @media (max-width: 768px) {
+    nav.navbar {
+        width: 100%;
+        justify-content: center;
+    }
+
     .navbar-nav {
         flex-direction: row !important;
         align-items: center;
         justify-content: center;
         width: 100%;
-        margin-bottom: 100px;
+        margin: 0 !important;
+        padding-right: 0;
+    }
+
+    nav.navbar > .navbar-nav,
+    nav.navbar .navbar-nav.ml-auto {
+        width: 100%;
+        justify-content: center;
+        margin-left: 0 !important;
+        padding-right: 0 !important;
+        padding-left: 0 !important;
     }
 
     .nav-item {
-        margin-left: 10px;
-        padding-left: 10px;
+        margin: 0;
+        padding: 0 6px;
         width: auto;
         text-align: center;
+    }
+
+    .rottimg {
+        height: 6.5rem;
+        width: auto !important;
+        max-width: 100%;
+        object-fit: contain;
+        margin: 0 auto;
+        display: block;
     }
 
 
@@ -432,13 +471,107 @@ footer {
 
 }
 
+@media (min-width: 700px) and (max-width: 768px) {
+    body {
+        display: block;
+    }
+
+    .row {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .col-md-4,
+    .col-md-7 {
+        flex: 0 0 auto;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1279px) {
+    body {
+        display: block;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .row {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .col-md-4,
+    .col-md-7 {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    header {
+        width: 100%;
+        margin: 0 !important;
+        align-items: center !important;
+        text-align: center !important;
+    }
+
+    .sticky-top {
+        height: auto;
+        min-height: unset;
+    }
+
+    nav {
+        margin-left: 0 !important;
+    }
+
+    nav.navbar {
+        width: 100%;
+        margin: 0 auto !important;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .navbar-nav {
+        flex-direction: row !important;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    nav.navbar > .navbar-nav,
+    nav.navbar .navbar-nav.ml-auto {
+        width: 100%;
+        justify-content: center;
+        margin-left: 0 !important;
+        padding: 0 !important;
+    }
+
+    .nav-item {
+        margin: 0;
+        padding: 0 6px;
+    }
+
+    .col-md-7 {
+        margin-top: 0 !important;
+    }
+
+    .col-md-7 > .container {
+        max-width: 1220px;
+        margin: 3rem auto 0 !important;
+        padding: 0 15px;
+    }
+}
+
 #intro-screen {
     position: fixed;
     inset: 0;
     background: #000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    place-items: center;
     z-index: 9999;
     opacity: 1;
     transition: opacity 0.8s ease;
