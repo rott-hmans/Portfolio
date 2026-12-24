@@ -130,7 +130,7 @@ nav {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    outline: 1px solid #ffffff36;
+    outline: 1px solid #000000;
 }
 
 .cover-image {
